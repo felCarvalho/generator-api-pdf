@@ -1,0 +1,12 @@
+services:
+  db:
+    image: 'postgres:latest'
+    env_file:
+      - .env.database
+    ports:
+      - '${POSTGRES_PORT_DB_BACKEND}:5432'
+    volumes:
+      - pg_data_db_backend:/var/lib/postgresql
+
+volumes:
+  pg_data_db_backend:

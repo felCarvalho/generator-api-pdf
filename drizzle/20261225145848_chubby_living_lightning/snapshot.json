@@ -1,0 +1,523 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d0e905ba-cc87-4f2c-aeae-92d03c64a695",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "item_pdf"
+      ],
+      "writes": [
+        "s|tbl|public.item_pdf",
+        "n|tbl|public.item_pdf",
+        "e|tbl|public.item_pdf",
+        "n|rel|public.item_pdf",
+        "n|type|public.item_pdf",
+        "n|rel|public.item_pdf_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "observation_pdf"
+      ],
+      "writes": [
+        "s|tbl|public.observation_pdf",
+        "n|tbl|public.observation_pdf",
+        "e|tbl|public.observation_pdf",
+        "n|rel|public.observation_pdf",
+        "n|type|public.observation_pdf",
+        "n|rel|public.observation_pdf_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "pdf"
+      ],
+      "writes": [
+        "s|tbl|public.pdf",
+        "n|tbl|public.pdf",
+        "e|tbl|public.pdf",
+        "n|rel|public.pdf",
+        "n|type|public.pdf",
+        "n|rel|public.pdf_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "item_pdf"
+      ],
+      "writes": [
+        "s|fk|public.item_pdf.item_pdf_pdf_id_pdf_pdf_id_fkey",
+        "n|fk|public.item_pdf.item_pdf_pdf_id_pdf_pdf_id_fkey",
+        "e|fk|public.item_pdf.item_pdf_pdf_id_pdf_pdf_id_fkey",
+        "n|con|public.item_pdf.item_pdf_pdf_id_pdf_pdf_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.item_pdf",
+        "n|sch|public",
+        "n|tbl|public.pdf",
+        "n|sch|public",
+        "n|col|public.item_pdf.pdf_id",
+        "n|col|public.pdf.pdf_id",
+        "e|uniqueness|public.pdf.pdf_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "observation_pdf"
+      ],
+      "writes": [
+        "s|fk|public.observation_pdf.observation_pdf_pdf_id_pdf_pdf_id_fkey",
+        "n|fk|public.observation_pdf.observation_pdf_pdf_id_pdf_pdf_id_fkey",
+        "e|fk|public.observation_pdf.observation_pdf_pdf_id_pdf_pdf_id_fkey",
+        "n|con|public.observation_pdf.observation_pdf_pdf_id_pdf_pdf_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.observation_pdf",
+        "n|sch|public",
+        "n|tbl|public.pdf",
+        "n|sch|public",
+        "n|col|public.observation_pdf.pdf_id",
+        "n|col|public.pdf.pdf_id",
+        "e|uniqueness|public.pdf.pdf_id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "item_pdf",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "observation_pdf",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "pdf",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "item_pdf",
+      "name": "itemPdf_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "item_pdf",
+      "name": "pdf_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "item_pdf",
+      "name": "weekday",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "item_pdf",
+      "name": "date",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "item_pdf",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "'Indefinido'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "item_pdf",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "item_pdf",
+      "name": "update_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "item_pdf",
+      "name": "deleted_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "observation_pdf",
+      "name": "observation_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "observation_pdf",
+      "name": "pdf_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "observation_pdf",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "observation_pdf",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "observation_pdf",
+      "name": "update_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "observation_pdf",
+      "name": "deleted_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pdf",
+      "name": "pdf_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pdf",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pdf",
+      "name": "sub-title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pdf",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "'Sem descrição'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pdf",
+      "name": "director",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pdf",
+      "name": "deputy_director",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "'Sem vice-diretor(a)'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pdf",
+      "name": "congregation",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "'Igreja Adventista do Sétimo Dia'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pdf",
+      "name": "department",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pdf",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pdf",
+      "name": "update_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pdf",
+      "name": "deleted_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "item_pdf",
+      "name": "item_pdf_pdf_id_pdf_pdf_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "pdf_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "pdf",
+      "columnsTo": [
+        "pdf_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "observation_pdf",
+      "name": "observation_pdf_pdf_id_pdf_pdf_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "pdf_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "pdf",
+      "columnsTo": [
+        "pdf_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "item_pdf",
+      "name": "item_pdf_pkey",
+      "columns": [
+        "itemPdf_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "observation_pdf",
+      "name": "observation_pdf_pkey",
+      "columns": [
+        "observation_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "pdf",
+      "name": "pdf_pkey",
+      "columns": [
+        "pdf_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    }
+  ]
+}
