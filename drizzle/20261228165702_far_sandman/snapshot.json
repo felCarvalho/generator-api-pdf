@@ -1,0 +1,154 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "7144014c-73ee-47fe-94a8-137d73ba61e4",
+  "prevIds": [
+    "d0e905ba-cc87-4f2c-aeae-92d03c64a695"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "weekDay"
+      ],
+      "writes": [
+        "s|enum|public.weekDay",
+        "n|enum|public.weekDay",
+        "e|enum|public.weekDay",
+        "n|type|public.weekDay"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "item_pdf",
+        "weekDay"
+      ],
+      "writes": [
+        "s|col|public.item_pdf.weekDay",
+        "n|col|public.item_pdf.weekDay",
+        "e|col|public.item_pdf.weekDay"
+      ],
+      "reads": [
+        "n|tbl|public.item_pdf",
+        "n|sch|public",
+        "n|enum|public.weekDay"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "item_pdf",
+        "weekday"
+      ],
+      "writes": [
+        "s|col|public.item_pdf.weekday",
+        "n|col|public.item_pdf.weekday",
+        "e|col|public.item_pdf.weekday"
+      ],
+      "reads": [
+        "n|tbl|public.item_pdf",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "observation_pdf",
+        "title"
+      ],
+      "writes": [
+        "s|colprop|public.observation_pdf.title.notNull",
+        "s|colprop|public.observation_pdf.title.default"
+      ],
+      "reads": [
+        "n|tbl|public.observation_pdf",
+        "n|sch|public",
+        "n|col|public.observation_pdf.title"
+      ],
+      "sqlHash": "b16baeeccfa5757a"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "pdf",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.pdf.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.pdf",
+        "n|sch|public",
+        "n|col|public.pdf.created_at"
+      ],
+      "sqlHash": "c4361b1806f00809"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "weekDay",
+        "values": [
+          "segunda-feira",
+          "terça-feira",
+          "quarta-feira",
+          "quinta-feira",
+          "sexta-feira"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "item_pdf",
+        "name": "weekDay",
+        "type": "weekDay",
+        "typeSchema": "public",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"item_pdf\",\"weekday\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"observation_pdf\",\"title\"]",
+      "set": {
+        "notNull": false,
+        "default": "'Sem observações'"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"pdf\",\"created_at\"]",
+      "set": {
+        "default": "now()"
+      }
+    }
+  ]
+}

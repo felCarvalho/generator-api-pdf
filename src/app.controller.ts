@@ -1,10 +1,15 @@
-import { Controller, Post, StreamableFile } from '@nestjs/common';
-import { PdfGenerator } from './app.service.js';
+import { Body, Controller, Post, StreamableFile } from "@nestjs/common";
+import { InfoPdfGeneratorService } from "./app.service.js";
+import { createInfPdfschema, type CreateInfPdfDto } from "./dto/dto.js";
 
-@Controller('pdf')
+@Controller("pdf")
 export class AppController {
-  constructor(private readonly pdfGenerator: PdfGenerator) {}
+    constructor(private readonly pdfGenerator: InfoPdfGeneratorService) {}
 
-  @Post()
-  create(): void {}
+    @Post("create")
+    async create(
+        @Body({ schema: createInfPdfschema }) createInfPdf: CreateInfPdfDto,
+    ) {
+        return await this.pdfGenerator.saveInfoPdf(createInfPdf);
+    }
 }
